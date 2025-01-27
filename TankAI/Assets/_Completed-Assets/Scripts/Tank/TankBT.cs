@@ -52,7 +52,7 @@ namespace Complete
             {
                 // N=1
                 case 1:
-                    return SpinBehaviour(-0.05f, 1f);
+                    return SuperDuperBehavour(0.5f);
                
                 // Default behaviour: turn slowly
                 default:
@@ -158,7 +158,13 @@ namespace Complete
             return new Action(() => Fire(UnityEngine.Random.Range(0.0f, 1.0f)));
         }
 
-
-        
+        private Root SuperDuperBehavour(float move)
+        {
+            return new Root(new Sequence(
+                    new Action(() => Move(move)),
+                    new Action(() => Turn(UnityEngine.Random.Range(-0.5f, 0.5f))),
+                    new Action(() => Fire(UnityEngine.Random.Range(0.0f, 1.0f)))
+                ));
+        }
     }
 }
