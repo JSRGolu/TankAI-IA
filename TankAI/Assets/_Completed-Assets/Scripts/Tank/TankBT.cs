@@ -162,7 +162,7 @@ namespace Complete
         {
             return new Root(new Sequence(
                     new Action(() => Move(move)),
-                    new Action(() => Turn(UnityEngine.Random.Range(-0.5f, 0.5f))),
+                    new Action(() => Turn(UnityEngine.Random.Range(-1.0f, 1.0f))),
                     new Action(() => Fire(UnityEngine.Random.Range(0.0f, 1.0f)))
                 ));
         }
